@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Akun</title>
+  <style>
+    body { font-family: Arial; background: #4485f6; text-align: center; padding-top: 100px; }
+    input { padding: 8px; margin: 5px; width: 250px; }
+    button { padding: 8px 16px; cursor: pointer; margin-top: 10px; }
+    .box { background: #c7cad4; display: inline-block; padding: 30px 50px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    a { display: block; margin-top: 10px; text-decoration: none; color: blue; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Daftar Akun Baru</h2>
+    <input type="text" id="username" placeholder="Masukkan Username"><br>
+    <input type="password" id="password" placeholder="Masukkan Password"><br>
+    <button onclick="daftar()">Daftar</button>
+    <a href="login.html">Sudah punya akun? Login</a>
+  </div>
+
+  <script>
+    async function daftar() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!username || !password) {
+        alert("Username dan password wajib diisi!");
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:3000/api/registrasi", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        alert(data.message);
+      } catch (err) {
+        console.error("Gagal daftar:", err);
+        alert("Terjadi kesalahan koneksi ke server");
+      }
+    }
+  </script>
+</body>
+</html>

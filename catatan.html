@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- index.html  30 Nov 2019 03:15:44 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Login BCP</title>
+  <!-- fontawesome css link -->
+  <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+  <!-- flaticon css -->
+  <link rel="stylesheet" href="assets/font/flaticon.css">
+  <!-- magnific popup -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.css">
+  <!-- nice-select css -->
+  <link rel="stylesheet" href="assets/css/nice-select.css">
+  <!-- bootstrap css link -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- swipper css link -->
+  <link rel="stylesheet" href="assets/css/swiper.min.css">
+  <!-- favicon -->
+  <link rel="shortcut icon" href="assets/images/fav.png" type="image/x-icon">
+  <!-- animate.css -->
+  <link rel="stylesheet" href="assets/css/animate.css">
+  <!-- main style css link -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- responsive css link -->
+  <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- tambahan CSS untuk tabel pekerjaan -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .pekerjaan-wrapper {
+      padding: 40px 20px;
+      background: #4f4978;
+    }
+    input, button {
+      margin: 5px;
+      padding: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #352f60;
+    }
+    table, th, td {
+      border: 1px solid #999;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    button {
+      cursor: pointer;
+    }
+    /* Styling khusus untuk print */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #print-area, #print-area * {
+        visibility: visible;
+      }
+      #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
+      table {
+        border: 1px solid #000;
+      }
+      th, td {
+        border: 1px solid #000;
+        padding: 6px;
+      }
+      h2 {
+        text-align: center;
+      }
+      
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header-section">
+    <div class="header-top d-none d-xl-block">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10">
+            <div class="header-wrapper">
+              <div class="header-info">
+                <div class="info-item">
+                  <div class="info-thumb">
+                    <i class="flaticon-placeholder"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="title">lokasi</h6>
+                    <span>Ratahan</span>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-thumb">
+                    <i class="flaticon-message"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="title">email</h6>
+                    <span>oktaviansahensolar64@gmail.com</span>
+                  </div>
+                </div>
+                <div class="info-item">
+                  <div class="info-thumb">
+                    <i class="flaticon-phone-call"></i>
+                  </div>
+                  <div class="info-content">
+                    <h6 class="title">Handphone</h6>
+                    <span>082260272456</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="header-bottom">
+      <div class="container">
+        <div class="row align-items-center justify-content-between">
+          <a class="site-logo site-title" href=""><img src="assets/images/logo.png" alt="site-logo"></a>
+          <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class="fas fa-bars"></span>
+          </button>
+          <nav class="navbar navbar-expand-lg p-0">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+              <div class="header-action d-flex flex-wrap align-items-center">
+                <a href="registrasi.html" class="cmn-btn">Logout</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="pekerjaan-wrapper">
+    <div class="container">
+      <h2>Input Pekerjaan</h2>
+      <label>Pekerjaan: </label>
+      <input type="text" id="pekerjaan" placeholder="Masukkan pekerjaan">
+      <label>Tanggal: </label>
+      <input type="date" id="tanggal">
+      <button id="btn-simpan">Simpan</button>
+      
+
+      <div id="print-area">
+        <h2>Daftar Pekerjaan</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Pekerjaan</th>
+              <th>Tanggal</th>
+              <th class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="data-list"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="container">
+      <th><button onclick="cetak()">Print</button></th>
+    </div>
+
+  </section>
+
+  <!-- footer-section start -->
+  <footer class="footer-section pt-120 pb-120">
+    <div class="container">
+      <div class="row mb-30-none">
+        <div class="col-lg-3 col-sm-6 mb-30">
+          <div class="footer-widget widget-menu">
+            <h3 class="widget-title">To Do List</h3>
+            <ul>
+              <li><a href="#">airline crew training</a></li>
+              <li><a href="#">atp - ctp courses</a></li>
+              <li><a href="#">air traffic control</a></li>
+              <li><a href="#">online training</a></li>
+              <li><a href="#">pilot speciality courses</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 mb-30">
+          <div class="footer-widget widget-menu">
+            <h3 class="widget-title">useful link</h3>
+            <ul>
+              <li><a href="#">create your account</a></li>
+              <li><a href="#">about</a></li>
+              <li><a href="#">be come a pilot</a></li>
+              <li><a href="#">latest news</a></li>
+              <li><a href="#">trainer</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 mb-30">
+          <div class="footer-widget widget-menu">
+            <h3 class="widget-title">our foot prient</h3>
+            <ul>
+              <li><a href="#">united kingdom</a></li>
+              <li><a href="#">asia subcotinent</a></li>
+              <li><a href="#">middle west</a></li>
+              <li><a href="#">South africa</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 mb-30">
+          <div class="footer-widget widget-menu">
+            <h3 class="widget-title">contact us</h3>
+            <ul class="footer-widget-content">
+              <li>
+                <p><i class="fas fa-map-marker-alt"></i>6803 Dickens Islands Apt. 567, PortMliew, TX 149420145</p>
+              </li>
+              <li>
+                <p><i class="fas fa-envelope"></i>demo@gmail.com example@gmail.com</p>
+              </li>
+            </ul>
+            <ul class="footer-social">
+              <li><a href="#0"><i class="fab fa-facebook-f"></i></a></li>
+              <li><a href="#0" class="active"><i class="fab fa-twitter"></i></a></li>
+              <li><a href="#0"><i class="fab fa-pinterest-p"></i></a></li>
+              <li><a href="#0"><i class="fab fa-linkedin-in"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="privacy-area wow fadeIn" data-wow-duration="0.5" data-wow-delay="0.5s">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <p><a href="templateshub.net">Templates Hub</a> </p>
+        </div>
+      </div>
+    </div>
+  </div>   
+  <!-- footer-section end -->
+
+  <a href="#" class="scrollToTop"><img src="assets/images/aeroplane.png" alt="image"></a>
+
+  <!-- jquery -->
+  <script src="assets/js/jquery-3.3.1.min.js"></script>
+  <script src="assets/js/jquery-migrate-3.0.0.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script src="assets/js/jquery.magnific-popup.js"></script>
+  <script src="assets/js/isotope.pkgd.min.js"></script>
+  <script src="assets/js/jquery.nice-select.js"></script>
+  <script src="assets/js/swiper.min.js"></script>
+  <script src="assets/js/jquery.waypoints.min.js"></script>
+  <script src="assets/js/jquery.counterup.min.js"></script>
+  <script src="assets/js/jquery.paroller.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+
+  <!-- Script Pekerjaan -->
+  <script>
+    // ==== CEK LOGIN ====
+    const username = localStorage.getItem("username");
+    if (!username) {
+      alert("Silakan login dulu!");
+      window.location.href = "login.html";
+    }
+
+    const API_URL = `http://localhost:3000/api/pekerjaan/${username}`;
+
+    // ==== FORMAT TANGGAL ====
+    function formatTanggalIndo(dateStr) {
+      if (!dateStr) return "";
+      let d = new Date(dateStr);
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    // ==== LOAD DATA PEKERJAAN ====
+    async function loadJobs() {
+      try {
+        const res = await fetch(API_URL);
+        const jobs = await res.json();
+
+        const tbody = document.getElementById("data-list");
+        tbody.innerHTML = "";
+
+        jobs.forEach((job, index) => {
+          let tglInput = job.tanggal ? job.tanggal.split("T")[0] : "";
+          let tglTampil = formatTanggalIndo(tglInput);
+
+          let row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${job.nama_pekerjaan}</td>
+            <td>${tglTampil}</td>
+            <td class="no-print">
+              <button onclick="editJob(${job.id}, '${job.nama_pekerjaan}', '${tglInput}')">Edit</button>
+              <button onclick="hapusJob(${job.id})">Hapus</button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+      } catch (err) {
+        console.error("Gagal ambil data:", err);
+      }
+    }
+
+    // ==== TAMBAH PEKERJAAN ====
+    document.getElementById("btn-simpan").addEventListener("click", tambahJob);
+
+    async function tambahJob() {
+      const pekerjaan = document.getElementById("pekerjaan").value;
+      const tanggal = document.getElementById("tanggal").value;
+      if (!pekerjaan || !tanggal) return alert("Isi semua field!");
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nama_pekerjaan: pekerjaan, tanggal })
+        });
+        document.getElementById("pekerjaan").value = "";
+        document.getElementById("tanggal").value = "";
+        loadJobs();
+      } catch (err) {
+        console.error("Gagal simpan data:", err);
+      }
+    }
+
+    // ==== HAPUS PEKERJAAN ====
+    async function hapusJob(id) {
+      if(!confirm("Hapus pekerjaan ini?")) return;
+      try {
+        await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+        loadJobs();
+      } catch (err) {
+        console.error("Gagal hapus data:", err);
+      }
+    }
+
+    // ==== EDIT PEKERJAAN ====
+    function editJob(id, nama_pekerjaan, tanggal) {
+      document.getElementById("pekerjaan").value = nama_pekerjaan;
+      document.getElementById("tanggal").value = tanggal;
+
+      const btn = document.getElementById("btn-simpan");
+      btn.textContent = "Update";
+
+      // hapus listener lama dan buat baru
+      const newBtn = btn.cloneNode(true);
+      btn.parentNode.replaceChild(newBtn, btn);
+
+      newBtn.addEventListener("click", async function () {
+        const pekerjaanBaru = document.getElementById("pekerjaan").value;
+        const tanggalBaru = document.getElementById("tanggal").value;
+        if (!pekerjaanBaru || !tanggalBaru) return alert("Isi semua field!");
+
+        try {
+          await fetch(`${API_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nama_pekerjaan: pekerjaanBaru, tanggal: tanggalBaru })
+          });
+          document.getElementById("pekerjaan").value = "";
+          document.getElementById("tanggal").value = "";
+          newBtn.textContent = "Simpan";
+
+          // kembalikan listener ke tambahJob
+          const resetBtn = newBtn.cloneNode(true);
+          newBtn.parentNode.replaceChild(resetBtn, newBtn);
+          resetBtn.addEventListener("click", tambahJob);
+
+          loadJobs();
+        } catch (err) {
+          console.error("Gagal update data:", err);
+        }
+      });
+    }
+
+    // ==== LOGOUT ====
+    document.getElementById("btn-logout").addEventListener("click", () => {
+      localStorage.removeItem("username");
+      window.location.href = "login.html";
+    });
+
+    // ==== CETAK ====
+    function cetak() {
+      window.print();
+    }
+
+    // ==== LOAD DATA PERTAMA ====
+    loadJobs();
+  </script>
+
+
+
+
+
+</body>
+</html>
